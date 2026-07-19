@@ -25,6 +25,10 @@
             android:name=".InsertDataActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".UpdateBookActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

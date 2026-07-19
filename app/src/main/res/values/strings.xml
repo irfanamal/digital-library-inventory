@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">Digital Library Inventory</string>
-    <string name="add_new_item">Register</string>
+    <string name="add_new_item">Register Book</string>
     <string name="insert_data_title">Register New Book</string>
     <string name="required_fields_note">Fields marked with (Required) are mandatory.</string>
     <string name="hint_title">Title (Required)</string>
@@ -21,4 +21,11 @@
     <string name="invalid_copies">Number of copies must be at least 1.</string>
     <string name="uuid_not_found">UUID not found.</string>
     <string name="search_error">Error searching for UUID.</string>
+    <string name="update_book">Update Book</string>
+    <string name="update_data_title">Update Existing Book</string>
+    <string name="hint_update_search_uuid">Enter UUID to Update</string>
+    <string name="btn_update">Update</string>
+    <string name="update_success">Book updated successfully!</string>
+    <string name="update_failure">Failed to update book.</string>
+    <string name="fetch_first">Please search and find a book first.</string>
 </resources>

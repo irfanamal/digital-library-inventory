@@ -15,5 +15,11 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, InsertDataActivity::class.java)
             startActivity(intent)
         }
+
+        val btnUpdateItem = findViewById<Button>(R.id.btnUpdateItem)
+        btnUpdateItem.setOnClickListener {
+            val intent = Intent(this, UpdateBookActivity::class.java)
+            startActivity(intent)
+        }
     }
 }
