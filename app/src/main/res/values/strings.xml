@@ -1,12 +1,24 @@
 <resources>
     <string name="app_name">Digital Library Inventory</string>
-    <string name="add_new_item">Add New Item</string>
-    <string name="insert_data_title">Insert New Book</string>
-    <string name="hint_title">Title</string>
-    <string name="hint_author">Author</string>
-    <string name="hint_year">Year</string>
-    <string name="btn_save">Save to Firestore</string>
-    <string name="save_success">Data saved successfully!</string>
-    <string name="save_failure">Failed to save data.</string>
-    <string name="empty_fields">Please fill all fields.</string>
+    <string name="add_new_item">Register</string>
+    <string name="insert_data_title">Register New Book</string>
+    <string name="required_fields_note">Fields marked with (Required) are mandatory.</string>
+    <string name="hint_title">Title (Required)</string>
+    <string name="hint_author">Author (Optional)</string>
+    <string name="hint_year">Year (Optional)</string>
+    <string name="hint_publisher">Publisher (Optional)</string>
+    <string name="hint_condition">Condition (Required, e.g., Good, Broken)</string>
+    <string name="hint_availability">Availability (Required, e.g., Available, Borrowed)</string>
+    <string name="hint_categories">Categories (Optional, comma separated)</string>
+    <string name="hint_location">Physical Location (Optional)</string>
+    <string name="hint_num_copies">Number of Copies</string>
+    <string name="hint_search_uuid">Search by UUID to Clone</string>
+    <string name="btn_search">Search</string>
+    <string name="btn_save">Register</string>
+    <string name="save_success">Book(s) registered successfully!</string>
+    <string name="save_failure">Failed to register book(s).</string>
+    <string name="empty_fields">Please fill required fields.</string>
+    <string name="invalid_copies">Number of copies must be at least 1.</string>
+    <string name="uuid_not_found">UUID not found.</string>
+    <string name="search_error">Error searching for UUID.</string>
 </resources>
