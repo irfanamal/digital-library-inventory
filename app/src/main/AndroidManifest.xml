@@ -29,6 +29,10 @@
             android:name=".UpdateBookActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".DeleteBookActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

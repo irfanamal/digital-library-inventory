@@ -25,6 +25,13 @@
         android:id="@+id/btnUpdateItem"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/update_book" />
+        android:text="@string/update_book"
+        android:layout_marginBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btnDeleteItem"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/delete_book" />
 
 </LinearLayout>

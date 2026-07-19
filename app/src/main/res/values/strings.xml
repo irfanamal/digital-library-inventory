@@ -28,4 +28,13 @@
     <string name="update_success">Book updated successfully!</string>
     <string name="update_failure">Failed to update book.</string>
     <string name="fetch_first">Please search and find a book first.</string>
+    <string name="delete_book">Delete Book</string>
+    <string name="delete_data_title">Delete Existing Book</string>
+    <string name="hint_delete_search_uuid">Enter UUID to Delete</string>
+    <string name="btn_delete">Delete</string>
+    <string name="delete_confirm_title">Confirm Deletion</string>
+    <string name="delete_confirm_msg">Are you sure you want to delete this book? This action cannot be undone.</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="delete_success">Book deleted successfully!</string>
+    <string name="delete_failure">Failed to delete book.</string>
 </resources>

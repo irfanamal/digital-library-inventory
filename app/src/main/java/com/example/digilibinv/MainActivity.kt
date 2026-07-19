@@ -21,5 +21,11 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, UpdateBookActivity::class.java)
             startActivity(intent)
         }
+
+        val btnDeleteItem = findViewById<Button>(R.id.btnDeleteItem)
+        btnDeleteItem.setOnClickListener {
+            val intent = Intent(this, DeleteBookActivity::class.java)
+            startActivity(intent)
+        }
     }
 }
