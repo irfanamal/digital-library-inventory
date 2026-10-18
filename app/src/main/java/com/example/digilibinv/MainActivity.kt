@@ -16,6 +16,12 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
+        val btnSearchBook = findViewById<Button>(R.id.btnSearchBook)
+        btnSearchBook.setOnClickListener {
+            val intent = Intent(this, SearchBookActivity::class.java)
+            startActivity(intent)
+        }
+
         val btnUpdateItem = findViewById<Button>(R.id.btnUpdateItem)
         btnUpdateItem.setOnClickListener {
             val intent = Intent(this, UpdateBookActivity::class.java)

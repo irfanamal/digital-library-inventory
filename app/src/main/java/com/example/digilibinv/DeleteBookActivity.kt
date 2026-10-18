@@ -1,10 +1,13 @@
 package com.example.digilibinv
 
 import android.os.Bundle
+import android.text.InputFilter
 import android.widget.Button
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 import com.google.android.material.textfield.TextInputEditText
 import com.google.firebase.firestore.FirebaseFirestore
 
@@ -20,6 +23,7 @@ class DeleteBookActivity : AppCompatActivity() {
         db = FirebaseFirestore.getInstance()
 
         val etSearchUuid = findViewById<TextInputEditText>(R.id.etSearchUuid)
+        etSearchUuid.filters = arrayOf(InputFilter.AllCaps())
         val btnSearch = findViewById<Button>(R.id.btnSearch)
 
         val etTitle = findViewById<TextInputEditText>(R.id.etTitle)
@@ -28,14 +32,14 @@ class DeleteBookActivity : AppCompatActivity() {
         val etPublisher = findViewById<TextInputEditText>(R.id.etPublisher)
         val etCondition = findViewById<TextInputEditText>(R.id.etCondition)
         val etAvailability = findViewById<TextInputEditText>(R.id.etAvailability)
-        val etCategories = findViewById<TextInputEditText>(R.id.etCategories)
+        val cgCategories = findViewById<ChipGroup>(R.id.cgCategories)
         val etLocation = findViewById<TextInputEditText>(R.id.etLocation)
         val btnDelete = findViewById<Button>(R.id.btnDelete)
 
         btnSearch.setOnClickListener {
             val uuidToSearch = etSearchUuid.text.toString().trim()
             if (uuidToSearch.isNotEmpty()) {
-                fetchBookDetails(uuidToSearch, etTitle, etAuthor, etYear, etPublisher, etCondition, etAvailability, etCategories, etLocation)
+                fetchBookDetails(uuidToSearch, etTitle, etAuthor, etYear, etPublisher, etCondition, etAvailability, cgCategories, etLocation)
             }
         }
 
@@ -58,7 +62,7 @@ class DeleteBookActivity : AppCompatActivity() {
         etPublisher: TextInputEditText,
         etCondition: TextInputEditText,
         etAvailability: TextInputEditText,
-        etCategories: TextInputEditText,
+        cgCategories: ChipGroup,
         etLocation: TextInputEditText
     ) {
         db.collection("books")
@@ -75,21 +79,40 @@ class DeleteBookActivity : AppCompatActivity() {
                         etPublisher.setText(it.publisher ?: "")
                         etCondition.setText(it.condition)
                         etAvailability.setText(it.availability)
-                        etCategories.setText(it.categories?.joinToString(", ") ?: "")
                         etLocation.setText(it.physicalLocation ?: "")
-                        
+
+                        cgCategories.removeAllViews()
+                        it.categories?.forEach { category ->
+                            addReadOnlyCategoryChip(category, cgCategories)
+                        }
+
                         Toast.makeText(this, "Book found!", Toast.LENGTH_SHORT).show()
                     }
                 } else {
                     currentBookUuid = null
                     Toast.makeText(this, getString(R.string.uuid_not_found), Toast.LENGTH_SHORT).show()
-                    clearFields(etTitle, etAuthor, etYear, etPublisher, etCondition, etAvailability, etCategories, etLocation)
+                    clearFields(etTitle, etAuthor, etYear, etPublisher, etCondition, etAvailability, etLocation)
+                    cgCategories.removeAllViews()
                 }
             }
             .addOnFailureListener {
                 currentBookUuid = null
                 Toast.makeText(this, getString(R.string.search_error), Toast.LENGTH_SHORT).show()
+                cgCategories.removeAllViews()
             }
+    }
+
+    private fun addReadOnlyCategoryChip(categoryText: String, chipGroup: ChipGroup) {
+        val cleanText = categoryText.trim()
+        if (cleanText.isEmpty()) return
+
+        val chip = Chip(this).apply {
+            text = cleanText
+            isCloseIconVisible = false
+            isClickable = false
+            isFocusable = false
+        }
+        chipGroup.addView(chip)
     }
 
     private fun clearFields(vararg fields: TextInputEditText) {

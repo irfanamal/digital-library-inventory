@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -40,7 +41,9 @@
                     android:id="@+id/etSearchUuid"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/hint_search_uuid" />
+                    android:hint="@string/hint_search_uuid"
+                    android:inputType="textCapCharacters"
+                    android:textAllCaps="true" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <Button
@@ -103,7 +106,9 @@
                 android:id="@+id/etCondition"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/hint_condition" />
+                android:hint="@string/hint_condition"
+                android:inputType="textCapCharacters"
+                android:textAllCaps="true" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -115,19 +120,33 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/hint_availability"
-                android:text="Available" />
+                android:inputType="textCapCharacters"
+                android:textAllCaps="true"
+                android:text="@string/default_availability" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilCategoryInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp">
+            android:layout_marginBottom="4dp">
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etCategories"
+                android:id="@+id/etCategoryInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/hint_categories" />
+                android:hint="@string/hint_categories_chip"
+                android:imeOptions="actionDone"
+                android:inputType="textCapCharacters"
+                android:textAllCaps="true" />
         </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/cgCategories"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:chipSpacingHorizontal="8dp"
+            app:singleLine="false" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
@@ -137,7 +156,9 @@
                 android:id="@+id/etLocation"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/hint_location" />
+                android:hint="@string/hint_location"
+                android:inputType="textCapCharacters"
+                android:textAllCaps="true" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout

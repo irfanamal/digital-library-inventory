@@ -7,9 +7,12 @@
     <string name="hint_author">Author (Optional)</string>
     <string name="hint_year">Year (Optional)</string>
     <string name="hint_publisher">Publisher (Optional)</string>
-    <string name="hint_condition">Condition (Required, e.g., Good, Broken)</string>
-    <string name="hint_availability">Availability (Required, e.g., Available, Borrowed)</string>
+    <string name="hint_condition">Condition (Required, e.g., GOOD, BROKEN)</string>
+    <string name="hint_availability">Availability (Required, e.g., AVAILABLE, BORROWED)</string>
+    <string name="default_availability">AVAILABLE</string>
     <string name="hint_categories">Categories (Optional, comma separated)</string>
+    <string name="hint_categories_chip">Add category (Press Enter)</string>
+    <string name="hint_categories_label">Categories</string>
     <string name="hint_location">Physical Location (Optional)</string>
     <string name="hint_num_copies">Number of Copies</string>
     <string name="hint_search_uuid">Search by UUID to Clone</string>
@@ -37,4 +40,16 @@
     <string name="btn_cancel">Cancel</string>
     <string name="delete_success">Book deleted successfully!</string>
     <string name="delete_failure">Failed to delete book.</string>
+    <string name="search_book">Search Book</string>
+    <string name="search_data_title">Search Book Inventory</string>
+    <string name="hint_search_filter_uuid">UUID (Strict Search)</string>
+    <string name="hint_search_condition">Filter by Condition</string>
+    <string name="hint_search_availability">Filter by Availability</string>
+    <string name="hint_search_location">Filter by Physical Location</string>
+    <string name="btn_reset_filters">Reset Filters</string>
+    <string name="no_filters_error">Please enter at least one filter criterion to search.</string>
+    <string name="strict_uuid_notice">Strict UUID mode active. Other filters are disabled.</string>
+    <string name="results_count_format">Found %1$d book(s)</string>
+    <string name="results_count_capped_format">Found %1$d book(s) (showing top %2$d)</string>
+    <string name="no_books_found">No books found matching the search criteria.</string>
 </resources>

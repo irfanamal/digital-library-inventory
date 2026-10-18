@@ -22,6 +22,13 @@
         android:layout_marginBottom="8dp"/>
 
     <Button
+        android:id="@+id/btnSearchBook"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/search_book"
+        android:layout_marginBottom="8dp"/>
+
+    <Button
         android:id="@+id/btnUpdateItem"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

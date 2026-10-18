@@ -26,6 +26,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".SearchBookActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".UpdateBookActivity"
             android:exported="false" />
 
