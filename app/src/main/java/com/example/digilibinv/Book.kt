@@ -12,5 +12,6 @@ data class Book(
     val availability: String = "",
     val categories: List<String>? = null,
     val physicalLocation: String? = null,
-    val lastUpdated: Timestamp? = null
+    val lastUpdated: Timestamp? = null,
+    val qrPrinted: Boolean = false
 )

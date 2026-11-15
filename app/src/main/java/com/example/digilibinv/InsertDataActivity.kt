@@ -1,5 +1,6 @@
 package com.example.digilibinv
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.InputFilter
@@ -7,7 +8,9 @@ import android.text.TextWatcher
 import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
@@ -19,6 +22,16 @@ class InsertDataActivity : AppCompatActivity() {
 
     private lateinit var db: FirebaseFirestore
 
+    private val qrScanLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            val scannedUuid = result.data?.getStringExtra(MlKitScannerActivity.EXTRA_SCANNED_UUID)
+            if (!scannedUuid.isNullOrBlank()) {
+                findViewById<TextInputEditText>(R.id.etSearchUuid).setText(scannedUuid)
+                findViewById<Button>(R.id.btnSearch).performClick()
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_insert_data)
@@ -29,6 +42,12 @@ class InsertDataActivity : AppCompatActivity() {
         val etSearchUuid = findViewById<TextInputEditText>(R.id.etSearchUuid)
         etSearchUuid.filters = arrayOf(InputFilter.AllCaps())
         val btnSearch = findViewById<Button>(R.id.btnSearch)
+        val btnScanQr = findViewById<ImageButton>(R.id.btnScanQr)
+
+        btnScanQr.setOnClickListener {
+            val intent = Intent(this, MlKitScannerActivity::class.java)
+            qrScanLauncher.launch(intent)
+        }
 
         val etTitle = findViewById<TextInputEditText>(R.id.etTitle)
         val etAuthor = findViewById<TextInputEditText>(R.id.etAuthor)

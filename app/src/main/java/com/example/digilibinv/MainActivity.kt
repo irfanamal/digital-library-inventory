@@ -22,6 +22,12 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
+        val btnPrintQr = findViewById<Button>(R.id.btnPrintQr)
+        btnPrintQr.setOnClickListener {
+            val intent = Intent(this, PrintQrActivity::class.java)
+            startActivity(intent)
+        }
+
         val btnUpdateItem = findViewById<Button>(R.id.btnUpdateItem)
         btnUpdateItem.setOnClickListener {
             val intent = Intent(this, UpdateBookActivity::class.java)

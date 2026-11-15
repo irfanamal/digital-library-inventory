@@ -1,5 +1,6 @@
 package com.example.digilibinv
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.InputFilter
@@ -8,9 +9,11 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -48,6 +51,16 @@ class SearchBookActivity : AppCompatActivity() {
 
     private lateinit var bookAdapter: BookAdapter
 
+    private val qrScanLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            val scannedUuid = result.data?.getStringExtra(MlKitScannerActivity.EXTRA_SCANNED_UUID)
+            if (!scannedUuid.isNullOrBlank()) {
+                etSearchUuid.setText(scannedUuid)
+                performSearch()
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_search_book)
@@ -58,6 +71,11 @@ class SearchBookActivity : AppCompatActivity() {
         setupUuidLockAndWatcher()
         setupCategoryInput(etCategoryInput, cgCategories)
         setupRecyclerView()
+
+        findViewById<ImageButton>(R.id.btnScanQr).setOnClickListener {
+            val intent = Intent(this, MlKitScannerActivity::class.java)
+            qrScanLauncher.launch(intent)
+        }
 
         btnSearch.setOnClickListener {
             performSearch()

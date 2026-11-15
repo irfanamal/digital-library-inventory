@@ -52,4 +52,25 @@
     <string name="results_count_format">Found %1$d book(s)</string>
     <string name="results_count_capped_format">Found %1$d book(s) (showing top %2$d)</string>
     <string name="no_books_found">No books found matching the search criteria.</string>
+    <string name="print_qr_labels">Print QR Labels</string>
+    <string name="print_qr_title">Print / Save QR Code Labels</string>
+    <string name="filter_unprinted_only">Unprinted Only</string>
+    <string name="filter_all_books">All Books</string>
+    <string name="select_all">Select All</string>
+    <string name="selected_count_format">Selected: %1$d</string>
+    <string name="no_unprinted_books">No unprinted books found.</string>
+    <string name="btn_print_pdf_labels">Generate &amp; Print PDF Labels</string>
+    <string name="status_printed">Printed</string>
+    <string name="status_unprinted">Unprinted</string>
+    <string name="no_selection_error">Please select at least one book to print labels.</string>
+    <string name="btn_scan_qr">Scan QR Code</string>
+    <string name="label_grid_dimensions">Grid Dimensions (Per Page)</string>
+    <string name="hint_cols">Columns</string>
+    <string name="hint_rows">Rows</string>
+    <string name="btn_load_unprinted">Load Unprinted Books</string>
+    <string name="btn_load_all">Load All Books</string>
+    <string name="hint_add_uuid_queue">Add / Scan UUID to Queue</string>
+    <string name="btn_clear_queue">Clear Queue</string>
+    <string name="live_preview_header">Live Page 1 Preview (%1$d x %2$d Grid, %3$d Items)</string>
+    <string name="queue_summary_format">Queue: %1$d UUID(s)</string>
 </resources>
